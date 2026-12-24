@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="110" viewBox="0 0 1200 110" role="img" aria-labelledby="title desc">
+  <title id="title">Learning toolkit</title>
+  <desc id="desc">Six monochrome labels: Linux, networking, Bash, Git, Python and web security.</desc>
+  <g fill="#1C1C1C" stroke="#545454" stroke-width="1.5">
+    <rect x="1" y="1" width="383" height="49" rx="7"/>
+    <rect x="409" y="1" width="383" height="49" rx="7"/>
+    <rect x="817" y="1" width="382" height="49" rx="7"/>
+    <rect x="1" y="60" width="383" height="49" rx="7"/>
+    <rect x="409" y="60" width="383" height="49" rx="7"/>
+    <rect x="817" y="60" width="382" height="49" rx="7"/>
+  </g>
+  <g stroke="#A1A1A1" stroke-width="3">
+    <path d="M17 15v21M425 15v21M833 15v21M17 74v21M425 74v21M833 74v21" stroke-linecap="round"/>
+  </g>
+  <g font-family="'DejaVu Sans Mono', 'Liberation Mono', Consolas, monospace" font-size="23" font-weight="600" fill="#F5F5F5" text-anchor="middle">
+    <text x="192" y="33">LINUX</text>
+    <text x="600" y="33">NETWORKING</text>
+    <text x="1008" y="33">BASH</text>
+    <text x="192" y="92">GIT</text>
+    <text x="600" y="92">PYTHON</text>
+    <text x="1008" y="92">WEB SECURITY</text>
+  </g>
+</svg>
