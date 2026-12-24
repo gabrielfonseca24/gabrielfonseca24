@@ -1,89 +1,102 @@
-<!-- PROFILE HEADER -->
 <p align="center">
-  <img src="assets/banner.svg" alt="Gabriel Fonseca — Cybersecurity Student and Aspiring Penetration Tester" width="100%">
+  <img src="assets/banner.svg" alt="Gabriel Fonseca — Cybersecurity Student | Aspiring Penetration Tester" width="100%">
 </p>
 
-<div align="center">
+<p align="center">
+  <a href="#01-whoami">whoami</a> ·
+  <a href="#02-toolkit">toolkit</a> ·
+  <a href="#03-projects">projects</a> ·
+  <a href="#04-git-activity">activity</a> ·
+  <a href="#05-certifications">certifications</a>
+</p>
 
-[View repositories](https://github.com/gabrielfonseca24?tab=repositories) · [GitHub profile](https://github.com/gabrielfonseca24)
-
-</div>
-
-## `01 / whoami`
+## 01. whoami
 
 I'm **Gabriel Fonseca**, a cybersecurity student from Brazil working toward a career in penetration testing.
 
-My focus is understanding how systems and web applications work, how security weaknesses arise, and how to help build more resilient environments. I use hands-on labs, structured notes, and personal projects to turn theory into practical knowledge.
+I learn by combining Linux, networking, web security, programming and hands-on practice. My goal is to understand how systems work and help make them more resilient.
 
 ```text
-$ cat profile.conf
-role       = cybersecurity student
-focus      = web security & penetration testing
+gabriel@linux:~$ cat profile.conf
+role        = cybersecurity student
+focus       = web security & penetration testing
 environment = Linux
-status     = learning by doing
-scope      = authorized labs only
+status      = building a practical portfolio
+scope       = authorized labs only
 ```
 
-## `02 / toolkit`
+## 02. toolkit
 
-<p align="left">
-  <img src="assets/toolkit.svg" alt="Linux, networking, Bash, Git, Python and web security" width="100%">
+<p align="center">
+  <img src="assets/toolkit.svg" width="100%" alt="Learning toolkit: Linux, networking, Bash, Git, Python, web security, HTTP and documentation">
 </p>
 
-| Area | What I'm learning |
+**Currently studying:** operating systems, networking, web application security, scripting and secure development.
+
+## 03. projects
+
+I build small projects to turn cybersecurity fundamentals into practical experience. These cards update from my public repositories.
+
+<!-- PROFILE-PROJECTS:START -->
+<p align="center">
+  <a href="https://github.com/gabrielfonseca24?tab=repositories"><img src="assets/projects/card-1.svg" width="65%" alt="Network Inventory — project preview; live repository cards will sync after the first workflow run"></a>
+</p>
+<!-- PROFILE-PROJECTS:END -->
+
+[Browse all repositories →](https://github.com/gabrielfonseca24?tab=repositories)
+
+## 04. git activity
+
+<p align="center">
+  <img src="assets/generated/stats.svg" width="100%" alt="GitHub contribution, repository, stars and followers statistics">
+</p>
+
+<p align="center">
+  <img src="assets/generated/contributions.svg" width="100%" alt="Daily GitHub contribution calendar for the most recent available year">
+</p>
+
+<p align="center">
+  <img src="assets/generated/snake.svg" width="100%" alt="Animated monochrome snake traversing the GitHub contribution calendar">
+</p>
+
+<sub>Activity cards refresh daily using the GitHub API. Contribution totals reflect the data available to the workflow; private activity may be excluded.</sub>
+
+## 05. certifications
+
+<p align="center">
+  <img src="assets/certifications.svg" width="100%" alt="Certification learning path — in progress">
+</p>
+
+I’m working toward industry-recognized cybersecurity certifications. Verified credentials will be listed here as I earn them.
+
+<!-- Add genuine certificates only. Suggested format:
+| Certification | Issuer | Verification |
+| :--- | :--- | :--- |
+| Certificate name | Issuer | [Verify](https://verified-credential-url) |
+-->
+
+## 06. training grounds
+
+| Platform | Learning focus |
 | :--- | :--- |
-| Fundamentals | Linux, networking, HTTP and the command line |
-| Web security | OWASP concepts, authentication, authorization and secure coding |
-| Programming | Python, Bash, Java and JavaScript |
-| Workflow | Git, technical documentation and lab reporting |
-
-## `03 / projects`
-
-I am building my practical cybersecurity portfolio around three project themes:
-
-- **Cybersecurity notes** — structured study notes and foundational concepts.
-- **Lab journal** — lessons learned in authorized CTFs and training environments.
-- **Secure development** — small projects exploring defensive practices and secure design.
-
-[Browse my repositories →](https://github.com/gabrielfonseca24?tab=repositories)
-
-## `04 / learning platforms`
-
-| Platform | Focus |
-| :--- | :--- |
-| [TryHackMe](https://tryhackme.com/) | Guided hands-on cybersecurity labs |
+| [TryHackMe](https://tryhackme.com/) | Guided cybersecurity labs |
 | [PortSwigger Web Security Academy](https://portswigger.net/web-security) | Web application security |
 | [Hack The Box Academy](https://academy.hackthebox.com/) | Structured security training |
 | [OverTheWire](https://overthewire.org/wargames/) | Linux and command-line fundamentals |
 
-## `05 / roadmap`
+## 07. roadmap
 
-- [ ] Strengthen Linux, networking and scripting fundamentals.
+- [ ] Strengthen Linux, networking and scripting skills.
 - [ ] Deepen web application security knowledge.
 - [ ] Document authorized labs and secure coding projects.
-- [ ] Build a consistent, well-organized portfolio.
-- [ ] Work toward industry-recognized cybersecurity certifications.
+- [ ] Build an organized, practical portfolio.
+- [ ] Work toward recognized cybersecurity certifications.
 
-<!-- Add earned certifications here only after completion. -->
+## 08. connect
 
-## `06 / github activity`
-
-<p align="left">
-  My public repositories and contribution history are available on my
-  <a href="https://github.com/gabrielfonseca24">GitHub profile</a>.
-</p>
-
-## `07 / connect`
-
-You can connect with me through [GitHub](https://github.com/gabrielfonseca24).
-
-<!-- Add your verified LinkedIn URL here when your profile is ready. -->
+- [GitHub repositories](https://github.com/gabrielfonseca24?tab=repositories)
+<!-- Add your verified LinkedIn URL here when ready. -->
 
 ---
 
-<div align="center">
-
-`[+] Learning never stops.`
-
-</div>
-# gabrielfonseca24
+<p align="center"><code>gabriel@linux:~$ keep_learning</code></p>

@@ -1,0 +1,44 @@
+name: Update profile visuals
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '24 5 * * *'
+
+# The ephemeral token can only write to this repository's contents.
+# No secrets or third-party data services are needed by default.
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-visuals-main
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: github.repository == 'gabrielfonseca24/gabrielfonseca24' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out main
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+      - name: Validate and generate visuals
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PROFILE_READ_TOKEN: ${{ secrets.PROFILE_READ_TOKEN }}
+        run: |
+          python3 -m unittest discover -s tests -v
+          python3 scripts/update_profile.py
+      - name: Commit changed profile assets
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add README.md assets/generated/ assets/projects/
+          if git diff --cached --quiet; then
+            echo "Profile already up to date."
+          else
+            git commit -m "chore: refresh profile visuals"
+            git push origin HEAD:main
+          fi

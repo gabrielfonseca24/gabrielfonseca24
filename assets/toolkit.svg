@@ -1,23 +1,23 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="110" viewBox="0 0 1200 110" role="img" aria-labelledby="title desc">
-  <title id="title">Learning toolkit</title>
-  <desc id="desc">Six monochrome labels: Linux, networking, Bash, Git, Python and web security.</desc>
-  <g fill="#1C1C1C" stroke="#545454" stroke-width="1.5">
-    <rect x="1" y="1" width="383" height="49" rx="7"/>
-    <rect x="409" y="1" width="383" height="49" rx="7"/>
-    <rect x="817" y="1" width="382" height="49" rx="7"/>
-    <rect x="1" y="60" width="383" height="49" rx="7"/>
-    <rect x="409" y="60" width="383" height="49" rx="7"/>
-    <rect x="817" y="60" width="382" height="49" rx="7"/>
-  </g>
-  <g stroke="#A1A1A1" stroke-width="3">
-    <path d="M17 15v21M425 15v21M833 15v21M17 74v21M425 74v21M833 74v21" stroke-linecap="round"/>
-  </g>
-  <g font-family="'DejaVu Sans Mono', 'Liberation Mono', Consolas, monospace" font-size="23" font-weight="600" fill="#F5F5F5" text-anchor="middle">
-    <text x="192" y="33">LINUX</text>
-    <text x="600" y="33">NETWORKING</text>
-    <text x="1008" y="33">BASH</text>
-    <text x="192" y="92">GIT</text>
-    <text x="600" y="92">PYTHON</text>
-    <text x="1008" y="92">WEB SECURITY</text>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="180" viewBox="0 0 1200 180" role="img" aria-label="Eight monochrome learning toolkit icons">
+ <defs>
+  <g id="tile"><rect width="285" height="81" rx="8" fill="#171717" stroke="#555" stroke-width="1.5"/><rect x="13" y="13" width="55" height="55" rx="6" fill="#222" stroke="#3F3F3F"/></g>
+  <g id="linux"><rect x="1" y="3" width="33" height="28" rx="4"/><path d="M7 11l7 6-7 6m11 0h9"/></g>
+  <g id="network"><rect x="13" y="1" width="10" height="10" rx="2"/><rect x="1" y="25" width="10" height="10" rx="2"/><rect x="25" y="25" width="10" height="10" rx="2"/><path d="M18 11v6M6 25v-8h24v8"/></g>
+  <g id="bash"><path d="M4 7l11 11L4 29m15 1h14"/></g>
+  <g id="git"><path d="M10 9v18m0-10h9q10 0 10 10"/><circle cx="10" cy="6" r="4"/><circle cx="10" cy="30" r="4"/><circle cx="29" cy="30" r="4"/></g>
+  <g id="python"><path d="M6 12V7q0-4 4-4h12q4 0 4 4v9H12q-7 0-7 7v5q0 4 4 4h15q4 0 4-4v-5M10 12H26q6 0 6 6v4"/><path d="M11 8h1m11 19h1"/></g>
+  <g id="shield"><path d="M18 2l14 6v12q0 10-14 15Q4 30 4 20V8z"/><path d="M11 19l5 5 9-11"/></g>
+  <g id="http"><rect x="2" y="4" width="32" height="28" rx="4"/><path d="M2 12h32M9 20h18M9 25h12"/></g>
+  <g id="notes"><path d="M6 2h18l7 7v25H6zM24 2v8h7M12 17h12m-12 6h12m-12 6h8"/></g>
+ </defs>
+ <g font-family="'DejaVu Sans Mono','Liberation Mono',Consolas,monospace" font-size="23" font-weight="700" fill="#F5F5F5">
+  <g transform="translate(1 1)"><use xlink:href="#tile"/><g transform="translate(23 22)" stroke="#D4D4D4" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"><use xlink:href="#linux"/></g><text x="83" y="48">LINUX</text></g>
+  <g transform="translate(305 1)"><use xlink:href="#tile"/><g transform="translate(23 22)" stroke="#D4D4D4" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"><use xlink:href="#network"/></g><text x="83" y="48">NETWORKING</text></g>
+  <g transform="translate(609 1)"><use xlink:href="#tile"/><g transform="translate(23 22)" stroke="#D4D4D4" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"><use xlink:href="#bash"/></g><text x="83" y="48">BASH</text></g>
+  <g transform="translate(913 1)"><use xlink:href="#tile"/><g transform="translate(23 22)" stroke="#D4D4D4" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"><use xlink:href="#git"/></g><text x="83" y="48">GIT</text></g>
+  <g transform="translate(1 98)"><use xlink:href="#tile"/><g transform="translate(23 22)" stroke="#D4D4D4" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"><use xlink:href="#python"/></g><text x="83" y="48">PYTHON</text></g>
+  <g transform="translate(305 98)"><use xlink:href="#tile"/><g transform="translate(23 22)" stroke="#D4D4D4" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"><use xlink:href="#shield"/></g><text x="83" y="48">WEB SECURITY</text></g>
+  <g transform="translate(609 98)"><use xlink:href="#tile"/><g transform="translate(23 22)" stroke="#D4D4D4" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"><use xlink:href="#http"/></g><text x="83" y="48">HTTP</text></g>
+  <g transform="translate(913 98)"><use xlink:href="#tile"/><g transform="translate(23 22)" stroke="#D4D4D4" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"><use xlink:href="#notes"/></g><text x="83" y="48">DOCS</text></g>
+ </g>
 </svg>
