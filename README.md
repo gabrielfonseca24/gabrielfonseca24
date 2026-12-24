@@ -39,7 +39,7 @@ I build small projects to turn cybersecurity fundamentals into practical experie
 
 <!-- PROFILE-PROJECTS:START -->
 <p align="center">
-  <a href="https://github.com/gabrielfonseca24?tab=repositories"><img src="assets/projects/card-1.svg" width="65%" alt="Network Inventory — project preview; live repository cards will sync after the first workflow run"></a>
+  <a href="https://github.com/gabrielfonseca24/network-inventory-lab"><img src="assets/projects/card-1.svg" width="48%" alt="network-inventory-lab — view repository"></a>
 </p>
 <!-- PROFILE-PROJECTS:END -->
 
