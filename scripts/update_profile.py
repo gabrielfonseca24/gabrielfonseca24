@@ -272,10 +272,15 @@ def calendar_svg(days: list | None, snake: bool = False, demo: bool = False) -> 
 
 def project_svg(name: str, description: str, language: str, stars: int | None,
                 pending: bool = False) -> str:
+    if name == "network-inventory-lab":
+        description = "A Python lab for studying ARP and keeping an inventory of local network devices."
     parts = [svg_open(580, 185, f"Project: {name}"),
              txt(24, 31, "$ ls ~/projects", 15, "#A1A1A1"),
              txt(556, 31, "FIRST SYNC PENDING" if pending else "PUBLIC REPO", 13, "#A1A1A1", anchor="end"),
              '<path d="M1 43H579" stroke="#3F3F3F"/>',
+             '<style>@media (prefers-reduced-motion:reduce){.pulse{display:none}}</style>',
+             '<path class="pulse" d="M1 43H579" stroke="#eee" stroke-width="2" stroke-dasharray="64 644" stroke-dashoffset="64">'
+             '<animate attributeName="stroke-dashoffset" values="64;-580;-580" keyTimes="0;.6;1" dur="6s" repeatCount="indefinite"/></path>',
              txt(24, 78, compact(name, 35), 25, weight="700")]
     lines = textwrap.wrap(clean(description) or "Public repository — open to explore the project.", width=47)
     if len(lines) > 2:
@@ -283,7 +288,7 @@ def project_svg(name: str, description: str, language: str, stars: int | None,
     for i, line in enumerate(lines[:2]):
         parts.append(txt(24, 108+i*21, line, 17, "#D4D4D4"))
     parts.append(txt(24, 165, compact(language, 28), 15, "#A1A1A1"))
-    parts.append(txt(556, 165, f"STARS {stars}" if stars is not None else "VIEW REPOSITORIES", 15, "#B3B3B3", anchor="end"))
+    parts.append(txt(556, 165, f"STARS {stars}" if stars else ("OPEN REPOSITORY ↗" if stars == 0 else "VIEW REPOSITORIES"), 15, "#B3B3B3", anchor="end"))
     return "".join(parts) + "</g></svg>\n"
 
 
@@ -294,12 +299,13 @@ def replace_project_block(readme: str, projects: list[dict]) -> str:
         block = "No public original project repositories are currently available.\n"
     else:
         rows = []
+        width = "580" if len(projects) == 1 else "48%"
         for i, project in enumerate(projects, 1):
             name = project["name"]
             if not re.fullmatch(r"[A-Za-z0-9_.-]{1,100}", name):
                 raise ValueError("Unexpected GitHub repository name.")
             url = f"https://github.com/{USER}/{urllib.parse.quote(name, safe='')}"
-            rows.append(f'<a href="{url}"><img src="assets/projects/card-{i}.svg" width="48%" alt="{esc(name)} — view repository"></a>')
+            rows.append(f'<a href="{url}"><img src="assets/projects/card-{i}.svg" width="{width}" alt="{esc(name)} — view repository"></a>')
         block = '<p align="center">\n  ' + '\n  '.join(rows) + '\n</p>\n'
     return readme[:readme.index(START)+len(START)] + "\n" + block + readme[readme.index(END):]
 

@@ -30,11 +30,11 @@ Visual language: grayscale, generous spacing, monospace labels, simple terminal 
 4. Commit your changes, open your profile, and check that the header and badges appear on both light and dark GitHub themes.
 5. Add verified links and earned certifications when available.
 
-The design does not require any external badge API, dynamic statistics service, access token, scripts, or workflow.
+For daily updates, include scripts/, tests/ and .github/workflows/profile.yml. The workflow uses the built-in GitHub token and runs on the main branch of gabrielfonseca24/gabrielfonseca24. Without it, the committed SVGs still display and animate.
 
 Official GitHub documentation:
 https://docs.github.com/en/account-and-profile/how-tos/profile-customization/managing-your-profile-readme
 
 ## Optional updates
 
-For a clean profile, replace the generic project descriptions with links to real public repositories as you publish them. Use completed certifications only. Keep lab notes limited to authorized training environments; do not include credentials, private targets, or sensitive information.
+The generator uses a short custom description for network-inventory-lab. Update it in scripts/update_profile.py alongside the featured project paragraph in README.md. Use completed certifications only. Keep lab notes limited to authorized training environments; do not include credentials, private targets, or sensitive information.

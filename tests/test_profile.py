@@ -79,6 +79,15 @@ class ProfileTest(unittest.TestCase):
             self.assertTrue((root / "assets/generated/snake.svg").exists())
             self.assertTrue((root / "assets/projects/card-1.svg").exists())
 
+    def test_project_layout(self):
+        original = M.START + M.END
+        projects = [{"name": "one"}, {"name": "two"}]
+        single = M.replace_project_block(original, projects[:1])
+        self.assertIn('width="580"', single)
+        pair = M.replace_project_block(single, projects)
+        self.assertEqual(pair.count('width="48%"'), 2)
+        self.assertEqual(single, M.replace_project_block(pair, projects[:1]))
+
     def test_marker_validation(self):
         with self.assertRaises(ValueError):
             M.replace_project_block("No markers", [])

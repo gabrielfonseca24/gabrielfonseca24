@@ -1,115 +1,53 @@
 <p align="center">
-  <img src="assets/banner.svg" alt="Gabriel Fonseca — Cybersecurity Student | Aspiring Penetration Tester" width="100%">
+  <img src="assets/banner.svg" alt="Gabriel Fonseca, cybersecurity student from Brazil" width="100%">
 </p>
 
 <p align="center">
-  <a href="#01-whoami">whoami</a> ·
-  <a href="#02-toolkit">toolkit</a> ·
-  <a href="#03-projects">projects</a> ·
-  <a href="#04-git-activity">activity</a> ·
-  <a href="#05-certifications">certifications</a>
+  <a href="#projects">Projects</a> ·
+  <a href="#toolkit">Toolkit</a> ·
+  <a href="#activity">Activity</a> ·
+  <a href="#training">Training</a>
 </p>
 
-## 01. whoami
+I’m **Gabriel Fonseca**, a cybersecurity student from Brazil working toward a career in penetration testing. I use authorized labs to study how Linux systems, networks and web applications work.
 
-I'm **Gabriel Fonseca**, a cybersecurity student from Brazil working toward a career in penetration testing.
+## Projects
 
-I learn by combining Linux, networking, web security, programming and hands-on practice. My goal is to understand how systems work and help make them more resilient.
-
-<!-- NOIR-TERMINAL:START -->
-<p align="center">
-  <img src="assets/profile-terminal.svg" width="100%" alt="Profile configuration: cybersecurity student, web security and penetration testing, Linux, building a practical portfolio, authorized labs only.">
-</p>
-
-<details>
-<summary>Terminal profile (text version)</summary>
-
-```text
-gabriel@linux:~$ cat profile.conf
-role        = cybersecurity student
-focus       = web security & penetration testing
-environment = Linux
-status      = building a practical portfolio
-scope       = authorized labs only
-```
-
-</details>
-<!-- NOIR-TERMINAL:END -->
-
-## 02. toolkit
-
-<p align="center">
-  <img src="assets/toolkit.svg" width="100%" alt="Learning toolkit: Linux, networking, Bash, Git, Python, web security, HTTP and documentation">
-</p>
-
-**Currently studying:** operating systems, networking, web application security, scripting and secure development.
-
-## 03. projects
-
-I build small projects to turn cybersecurity fundamentals into practical experience. These cards update from my public repositories.
+My **[Network Inventory Lab](https://github.com/gabrielfonseca24/network-inventory-lab)** brings together Python and networking. I’m using it to study how ARP relates IP addresses to MAC addresses on a local network.
 
 <!-- PROFILE-PROJECTS:START -->
 <p align="center">
-  <a href="https://github.com/gabrielfonseca24/network-inventory-lab"><img src="assets/projects/card-1.svg" width="48%" alt="network-inventory-lab — view repository"></a>
+  <a href="https://github.com/gabrielfonseca24/network-inventory-lab"><img src="assets/projects/card-1.svg" width="580" alt="network-inventory-lab — view repository"></a>
 </p>
 <!-- PROFILE-PROJECTS:END -->
 
-[Browse all repositories →](https://github.com/gabrielfonseca24?tab=repositories)
+[View all repositories →](https://github.com/gabrielfonseca24?tab=repositories)
 
-## 04. git activity
+## Toolkit
 
-<p align="center">
-  <img src="assets/generated/stats.svg" width="100%" alt="GitHub contribution, repository, stars and followers statistics">
-</p>
+<img src="assets/toolkit.svg" width="100%" alt="Linux, networking, Bash, Git, Python, web security, HTTP and documentation">
 
-<p align="center">
-  <img src="assets/generated/contributions.svg" width="100%" alt="Daily GitHub contribution calendar for the most recent available year">
-</p>
+I’m learning to automate tasks with Bash and Python, trace HTTP requests and document what I find in each lab.
 
-<p align="center">
-  <img src="assets/generated/snake.svg" width="100%" alt="Animated monochrome snake traversing the GitHub contribution calendar">
-</p>
+## Activity
 
-<sub>Activity cards refresh daily using the GitHub API. Contribution totals reflect the data available to the workflow; private activity may be excluded.</sub>
+<img src="assets/generated/stats.svg" width="100%" alt="GitHub contributions, commits, public repositories, stars and followers">
 
-## 05. certifications
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/generated/contributions.svg">
+  <img src="assets/generated/snake.svg" width="100%" alt="GitHub contribution calendar for the past year">
+</picture>
 
-<p align="center">
-  <img src="assets/certifications.svg" width="100%" alt="Certification learning path — in progress">
-</p>
+<sub>Updated daily by GitHub Actions. Private contributions may be excluded. [View static calendar](assets/generated/contributions.svg)</sub>
 
-I’m working toward industry-recognized cybersecurity certifications. Verified credentials will be listed here as I earn them.
+## Training
 
-<!-- Add genuine certificates only. Suggested format:
-| Certification | Issuer | Verification |
-| :--- | :--- | :--- |
-| Certificate name | Issuer | [Verify](https://verified-credential-url) |
--->
+| Focus | Platform |
+| --- | --- |
+| Linux and the command line | [OverTheWire](https://overthewire.org/wargames/) |
+| Web application security | [PortSwigger Web Security Academy](https://portswigger.net/web-security) |
+| Guided security labs | [TryHackMe](https://tryhackme.com/) · [Hack The Box Academy](https://academy.hackthebox.com/) |
 
-## 06. training grounds
+**Next goals** — Publish lab notes, document secure coding projects and work toward my first cybersecurity certification.
 
-| Platform | Learning focus |
-| :--- | :--- |
-| [TryHackMe](https://tryhackme.com/) | Guided cybersecurity labs |
-| [PortSwigger Web Security Academy](https://portswigger.net/web-security) | Web application security |
-| [Hack The Box Academy](https://academy.hackthebox.com/) | Structured security training |
-| [OverTheWire](https://overthewire.org/wargames/) | Linux and command-line fundamentals |
-
-## 07. roadmap
-
-- [ ] Strengthen Linux, networking and scripting skills.
-- [ ] Deepen web application security knowledge.
-- [ ] Document authorized labs and secure coding projects.
-- [ ] Build an organized, practical portfolio.
-- [ ] Work toward recognized cybersecurity certifications.
-
-## 08. connect
-
-- [GitHub repositories](https://github.com/gabrielfonseca24?tab=repositories)
-<!-- Add your verified LinkedIn URL here when ready. -->
-
----
-
-<!-- NOIR-FOOTER:START -->
-<p align="center"><img src="assets/terminal-footer.svg" width="100%" alt="gabriel at linux: keep learning. Authorized labs only."></p>
-<!-- NOIR-FOOTER:END -->
+<img src="assets/terminal-footer.svg" width="100%" alt="Keep learning. Authorized labs only.">

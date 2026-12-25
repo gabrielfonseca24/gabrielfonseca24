@@ -1,52 +1,56 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="354" viewBox="0 0 1200 354" role="img" aria-labelledby="title desc">
- <title id="title">Gabriel Fonseca — Cybersecurity student</title>
- <desc id="desc">Black and white animated terminal banner with a command prompt, Gabriel Fonseca, cybersecurity student and aspiring penetration tester.</desc>
- <defs>
-  <pattern id="grid" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M25 0H0V25" fill="none" stroke="#202020" stroke-width="1"/></pattern>
-  <pattern id="dots" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".35" fill="#777" opacity=".25"/></pattern>
-  <clipPath id="window"><rect x="1" y="1" width="1198" height="352" rx="14"/></clipPath>
-  <clipPath id="terminal"><rect x="855" y="99" width="298" height="176" rx="9"/></clipPath>
-  <linearGradient id="scan" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
- </defs>
- <style>@media (prefers-reduced-motion: reduce){.motion{display:none}}</style>
- <g clip-path="url(#window)">
-  <rect width="1200" height="354" fill="#000"/>
-  <rect x="695" y="54" width="505" height="252" fill="url(#grid)" opacity=".62"/>
-  <rect x="700" y="54" width="500" height="252" fill="url(#dots)" opacity=".5"/>
-  <rect width="1200" height="54" fill="#111"/>
-  <path d="M0 54H1200M0 307H1200" stroke="#353535"/>
-  <rect y="308" width="1200" height="46" fill="#080808"/>
-  <g font-family="'DejaVu Sans Mono','Liberation Mono',Consolas,monospace">
-   <circle cx="27" cy="27" r="5.8" fill="#686868"/><circle cx="47" cy="27" r="5.8" fill="#A6A6A6"/><circle cx="67" cy="27" r="5.8" fill="#EEE"/>
-   <text x="92" y="32" fill="#D0D0D0" font-size="15">gabriel@linux:~</text>
-   <text x="1158" y="32" fill="#A9A9A9" font-size="14" text-anchor="end">PROFILE / TERMINAL</text>
-   <text x="43" y="100" fill="#C2C2C2" font-size="20">$ whoami</text>
-   <text x="43" y="176" fill="#F5F5F5" font-size="55" font-weight="700" letter-spacing="-1.8">GABRIEL FONSECA</text>
-   <rect x="540" y="174" width="28" height="5" rx="1" fill="#A0A0A0"/>
-   <rect class="motion" x="540" y="174" width="28" height="5" rx="1" fill="#F2F2F2" opacity="0"><animate attributeName="opacity" values="0;1;0" dur="1.4s" repeatCount="5"/></rect>
-   <text x="45" y="219" fill="#D9D9D9" font-size="24">CYBERSECURITY STUDENT</text>
-   <text x="45" y="254" fill="#B1B1B1" font-size="22">Aspiring penetration tester</text>
-   <text x="43" y="336" fill="#DADADA" font-size="15">[+] LEARNING BY DOING</text>
-   <text x="1158" y="336" text-anchor="end" fill="#AFAFAF" font-size="15">AUTHORIZED LABS ONLY</text>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="340" viewBox="0 0 1200 340" role="img" aria-labelledby="title desc">
+  <title id="title">Gabriel Fonseca • Cybersecurity student in Brazil</title>
+  <desc id="desc">A terminal prompt next to a wireframe globe with two orbiting lights.</desc>
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="1" fill="#444"/>
+    </pattern>
+    <radialGradient id="sky" cx="80%" cy="50%" r="55%">
+      <stop stop-color="#292929"/><stop offset="1" stop-color="#090909"/>
+    </radialGradient>
+    <radialGradient id="sphere" cx="28%" cy="20%" r="80%">
+      <stop stop-color="#424242"/><stop offset="1" stop-color="#080808"/>
+    </radialGradient>
+    <g id="light" fill="#fff">
+      <circle r="14" opacity=".09"/><circle r="8" opacity=".25"/><circle r="4"/>
+    </g>
+  </defs>
+  <style>
+    @keyframes rotate { to { transform: rotate(360deg) } }
+    @keyframes blink { 50% { opacity: .18 } }
+    @media (prefers-reduced-motion: no-preference) {
+      .orbit { animation: rotate 22s linear infinite }
+      .cursor { animation: blink 1.6s ease-in-out infinite }
+    }
+  </style>
+  <rect x="1" y="1" width="1198" height="338" rx="16" fill="url(#sky)" stroke="#505050" stroke-width="2"/>
+  <rect x="672" y="10" width="504" height="320" fill="url(#grid)"/>
+  <g transform="translate(942 170)" fill="none">
+    <circle r="147" stroke="#888" stroke-dasharray="1 7"/>
+    <path d="M-210 0H210M0-159V159" stroke="#444"/>
+    <g transform="rotate(19)" stroke="#999">
+      <circle r="111" fill="url(#sphere)" stroke="#eee" stroke-width="2"/>
+      <ellipse rx="107" ry="111"/><ellipse rx="96" ry="111"/>
+      <ellipse rx="78" ry="111"/><ellipse rx="55" ry="111"/>
+      <ellipse rx="29" ry="111"/>
+      <path d="M0-111V111M-111 0H111M-107-29H107M-107 29H107M-96-55H96M-96 55H96M-78-78H78M-78 78H78M-55-96H55M-55 96H55M-29-107H29M-29 107H29"/>
+    </g>
+    <g transform="rotate(-24)">
+      <ellipse rx="204" ry="48" stroke="#bbb" stroke-dasharray="3 7"/>
+      <path d="M-204 0a204 48 0 0 0 408 0" stroke="#fff" stroke-width="2"/>
+      <g transform="scale(1 .235)">
+        <g class="orbit">
+          <use xlink:href="#light" transform="translate(204 0) scale(1 4.25)"/>
+          <use xlink:href="#light" transform="translate(-204 0) scale(1 4.25)"/>
+        </g>
+      </g>
+    </g>
   </g>
-  <g clip-path="url(#terminal)">
-   <rect x="856" y="100" width="296" height="174" rx="9" fill="#090909"/>
-   <rect x="856" y="100" width="296" height="34" fill="#141414"/>
-   <path d="M856 134H1152" stroke="#434343" stroke-width="1.5"/>
-   <g fill="#B1B1B1"><circle cx="874" cy="117" r="3"/><circle cx="888" cy="117" r="3"/></g>
-   <g font-family="'DejaVu Sans Mono','Liberation Mono',Consolas,monospace" font-size="13">
-    <text x="912" y="122" fill="#A5A5A5">PROFILE.SYS</text>
-    <text x="875" y="158" fill="#A8A8A8">$ profile --status</text>
-    <text x="875" y="183" fill="#E3E3E3">[+] LINUX</text>
-    <text x="875" y="207" fill="#E3E3E3">[+] WEB SECURITY</text>
-    <text x="875" y="231" fill="#E3E3E3">[+] LEARNING</text>
-    <text x="875" y="255" fill="#A1A1A1">status: active_</text>
-   </g>
-   <path d="M1142 151v106" stroke="#2C2C2C" stroke-width="4" stroke-linecap="round"/>
-   <path d="M1142 151v36" stroke="#9C9C9C" stroke-width="4" stroke-linecap="round"/>
-   <rect class="motion" x="856" y="145" width="296" height="3" fill="url(#scan)" opacity=".75"><animate attributeName="y" from="145" to="268" dur="5s" repeatCount="3"/></rect>
+  <g font-family="monospace" fill="#ccc">
+    <text x="56" y="75" font-size="21">gabriel@linux:~$ whoami</text>
+    <rect class="cursor" x="347" y="57" width="11" height="22" fill="#fff"/>
+    <text x="51" y="174" font-family="Arial, sans-serif" font-weight="700" font-size="84" letter-spacing="-3" fill="#fafafa">Gabriel Fonseca</text>
+    <text x="56" y="229" font-size="28">Cybersecurity student</text>
+    <text x="56" y="288" font-size="18" letter-spacing="2" fill="#aaa">BRAZIL  /  @GABRIELFONSECA24</text>
   </g>
-  <rect x="856" y="100" width="296" height="174" rx="9" fill="none" stroke="#555" stroke-width="2"/>
- </g>
- <rect x="1" y="1" width="1198" height="352" rx="14" fill="none" stroke="#696969" stroke-width="2"/>
 </svg>
