@@ -16,6 +16,14 @@ I'm **Gabriel Fonseca**, a cybersecurity student from Brazil working toward a ca
 
 I learn by combining Linux, networking, web security, programming and hands-on practice. My goal is to understand how systems work and help make them more resilient.
 
+<!-- NOIR-TERMINAL:START -->
+<p align="center">
+  <img src="assets/profile-terminal.svg" width="100%" alt="Profile configuration: cybersecurity student, web security and penetration testing, Linux, building a practical portfolio, authorized labs only.">
+</p>
+
+<details>
+<summary>Terminal profile (text version)</summary>
+
 ```text
 gabriel@linux:~$ cat profile.conf
 role        = cybersecurity student
@@ -24,6 +32,9 @@ environment = Linux
 status      = building a practical portfolio
 scope       = authorized labs only
 ```
+
+</details>
+<!-- NOIR-TERMINAL:END -->
 
 ## 02. toolkit
 
@@ -99,4 +110,6 @@ I’m working toward industry-recognized cybersecurity certifications. Verified 
 
 ---
 
-<p align="center"><code>gabriel@linux:~$ keep_learning</code></p>
+<!-- NOIR-FOOTER:START -->
+<p align="center"><img src="assets/terminal-footer.svg" width="100%" alt="gabriel at linux: keep learning. Authorized labs only."></p>
+<!-- NOIR-FOOTER:END -->
