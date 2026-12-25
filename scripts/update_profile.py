@@ -50,7 +50,14 @@ query Repos($login: String!, $after: String) {
                  orderBy: {field: UPDATED_AT, direction: DESC}) {
       totalCount
       pageInfo { hasNextPage endCursor }
-      nodes { name description stargazerCount isFork isArchived primaryLanguage { name } }
+      nodes {
+        name description stargazerCount isFork isArchived pushedAt
+        primaryLanguage { name }
+        languages(first: 20, orderBy: {field: SIZE, direction: DESC}) {
+          edges { size node { name } }
+        }
+        repositoryTopics(first: 4) { nodes { topic { name } } }
+      }
     }
   }
 }
@@ -256,6 +263,7 @@ def calendar_svg(days: list | None, snake: bool = False, demo: bool = False) -> 
     for row, label in ((1, "M"), (3, "W"), (5, "F")):
         parts.append(txt(left-10, top+row*spacing+12, label, 12, "#A1A1A1", anchor="end"))
     if snake and days:
+        parts.append('<style>@media(prefers-reduced-motion:reduce){.snake{display:none}}</style><g class="snake">')
         # A serpentine, original animation travels the calendar.
         # Contributions are briefly dimmed, then restored for the next loop.
         # Base image remains complete and readable without animation.
@@ -269,10 +277,11 @@ def calendar_svg(days: list | None, snake: bool = False, demo: bool = False) -> 
             parts.append(f'<path d="{path}" fill="none" stroke="none"/>')
             # Six follower circles create a short snake trail.
             for i in range(6, -1, -1):
-                radius = 7 if i == 0 else 5.8
-                fill = "#FFFFFF" if i == 0 else "#A0A0A0"
-                parts.append(f'<circle cx="0" cy="0" r="{radius}" fill="{fill}" visibility="hidden"><set attributeName="visibility" to="visible" begin="{i*.08:.2f}s" dur="indefinite"/><animateMotion path="{path}" dur="{duration}s" begin="{i*.08:.2f}s" repeatCount="indefinite" rotate="0"/></circle>')
-            # The circle trail is separate from the underlying daily counts.
+                radius = 7 - i * .7
+                fill = "#" + f"{255 - 25*i:02x}" * 3
+                halo = 'stroke="#fff" stroke-opacity=".16" stroke-width="7"' if i < 3 else ""
+                parts.append(f'<circle cx="0" cy="0" r="{radius}" fill="{fill}" {halo} visibility="hidden"><set attributeName="visibility" to="visible" begin="{i*.08:.2f}s" dur="indefinite"/><animateMotion path="{path}" dur="{duration}s" begin="{i*.08:.2f}s" repeatCount="indefinite" rotate="0"/></circle>')
+        parts.append("</g>")
     if days is None:
         parts.append(txt(600, 229, "First GitHub Actions run will replace this placeholder with real activity.", 16, "#B3B3B3", anchor="middle"))
     else:
@@ -285,13 +294,98 @@ def calendar_svg(days: list | None, snake: bool = False, demo: bool = False) -> 
     return "".join(parts) + "</g></svg>\n"
 
 
+def recent_activity(days, repos):
+    """Use the calendar's last date as the end of the 30-day window."""
+    counts = {dt.date.fromisoformat(date): n for _, _, n, date in days}
+    end = max(counts, default=dt.date.today())
+    history = [counts.get(end - dt.timedelta(days=i), 0) for i in range(29, -1, -1)]
+    streak = 0
+    while counts.get(end - dt.timedelta(days=streak), 0):
+        streak += 1
+    sizes = {}
+    for repo in repos:
+        if repo["isFork"] or repo["name"].lower() == USER.lower():
+            continue
+        for edge in repo.get("languages", {}).get("edges", []):
+            lang = edge["node"]["name"]
+            sizes[lang] = sizes.get(lang, 0) + edge["size"]
+    parts = [svg_open(1200, 246, "Last 30 days and project languages"),
+             txt(30, 38, "LAST 30 DAYS", 19, "#bbb"),
+             txt(710, 38, end.isoformat(), 17, "#aaa", anchor="end"),
+             txt(30, 83, f"{sum(history)} contributions", 28, weight="700"),
+             txt(710, 83, f"Streak: {streak} day" + ("" if streak == 1 else "s"), 21, anchor="end"),
+             '<path stroke="#444" d="M745 24V222M30 195H710"/>',
+             txt(775, 38, "PROJECT LANGUAGES", 19, "#bbb"),
+             txt(30, 224, (end-dt.timedelta(days=29)).strftime("%d %b"), 16, "#bbb"),
+             txt(710, 224, end.strftime("%d %b"), 16, "#bbb", anchor="end")]
+    peak = max(history) or 1
+    for i, value in enumerate(history):
+        height = max(4, round(86 * value / peak))
+        fill = "#ddd" if value else "#555"
+        parts.append(f'<rect x="{32+i*23}" y="{195-height}" width="11" height="{height}" rx="3" fill="{fill}"><title>{value} contributions</title></rect>')
+    total = sum(sizes.values())
+    if not total:
+        parts.append(txt(775, 95, "No language data yet", 18))
+    for i, (lang, size) in enumerate(sorted(sizes.items(), key=lambda item: -item[1])[:3]):
+        if not total:
+            break
+        y = 83 + i*56
+        parts.extend([txt(775, y, compact(lang, 22), 20),
+                      txt(1168, y, f"{size/total:.1%}", 19, anchor="end"),
+                      f'<path d="M775 {y+14}h393" stroke="#333" stroke-width="5"/>',
+                      f'<path d="M775 {y+14}h{393*size/total:.1f}" stroke="#ddd" stroke-width="5"/>'])
+    return "".join(parts) + "</g></svg>\n"
+
+
+def sync_training(root):
+    """Keep the last successful public count if the service is unavailable."""
+    path = root / "training.json"
+    records = json.loads(path.read_text())
+    record = records["TryHackMe"]
+    handle = record["handle"]
+    url = "https://tryhackme.com/api/v2/public-profile?" + urllib.parse.urlencode({"username": handle})
+    try:
+        with urllib.request.urlopen(url, timeout=10) as response:
+            profile = json.load(response)["data"]
+        count = profile["completedRoomsNumber"]
+        if (profile["username"].casefold() != handle.casefold() or profile.get("isPrivateProfile")
+                or type(count) is not int or count < 0):
+            raise ValueError("Invalid profile data")
+    except (OSError, ValueError, KeyError, TypeError, AttributeError):
+        print("TryHackMe unavailable. Keeping saved training data.")
+        return
+    record["completed"] = count
+    path.write_text(json.dumps(records, indent=2) + "\n")
+    print("TryHackMe public room count updated.")
+
+
+def training_svg(records):
+    parts = [svg_open(1200, 156, "Study log by platform")]
+    for i, (name, record) in enumerate(records.items()):
+        x = 150 + i*300
+        n = record["completed"]
+        if n is not None and (type(n) is not int or n < 0):
+            raise ValueError("Expected a non-negative training count or null")
+        if i:
+            parts.append(f'<path d="M{x-150} 28v100" stroke="#444"/>')
+        parts.extend([txt(x, 40, name, 22, weight="700", anchor="middle"),
+                      txt(x, 90, record.get("handle", record["focus"]) if n is None else str(n), 20 if n is None else 34, anchor="middle"),
+                      txt(x, 126, ("Public profile" if record.get("handle") else "Study plan") if n is None else record["unit"] + " completed", 17, "#bbb", anchor="middle")])
+    return "".join(parts) + "</g></svg>\n"
+
+
 def project_svg(name: str, description: str, language: str, stars: int | None,
-                pending: bool = False) -> str:
+                pending: bool = False, pushed=None, topics=()) -> str:
     if name == "network-inventory-lab":
+        topics = ["ARP", "IEEE OUI"]
         description = "A Python lab for studying ARP and keeping an inventory of local network devices."
-    parts = [svg_open(580, 185, f"Project: {name}"),
+    status = "PUBLIC REPO"
+    if pushed:
+        date = dt.date.fromisoformat(pushed[:10])
+        status = "RECENT PUSH" if (dt.datetime.now(dt.timezone.utc).date() - date).days <= 30 else "NO PUSH IN 30 DAYS"
+    parts = [svg_open(580, 221, f"Project: {name}"),
              txt(24, 31, "$ ls ~/projects", 15, "#A1A1A1"),
-             txt(556, 31, "FIRST SYNC PENDING" if pending else "PUBLIC REPO", 13, "#A1A1A1", anchor="end"),
+             txt(556, 31, "FIRST SYNC PENDING" if pending else status, 13, "#A1A1A1", anchor="end"),
              '<path d="M1 43H579" stroke="#3F3F3F"/>',
              '<style>@media (prefers-reduced-motion:reduce){.pulse{display:none}}</style>',
              '<path class="pulse" d="M1 43H579" stroke="#eee" stroke-width="2" stroke-dasharray="64 644" stroke-dashoffset="64">'
@@ -302,8 +396,11 @@ def project_svg(name: str, description: str, language: str, stars: int | None,
         lines = [lines[0], compact(lines[1] + "…", 46)]
     for i, line in enumerate(lines[:2]):
         parts.append(txt(24, 108+i*21, line, 17, "#D4D4D4"))
-    parts.append(txt(24, 165, compact(language, 28), 15, "#A1A1A1"))
-    parts.append(txt(556, 165, f"STARS {stars}" if stars else ("OPEN REPOSITORY ↗" if stars == 0 else "VIEW REPOSITORIES"), 15, "#B3B3B3", anchor="end"))
+    stack = " · ".join([language, *topics])
+    parts.append(txt(24, 165, compact(stack, 54), 15, "#ddd"))
+    if pushed:
+        parts.append(txt(24, 199, f"Last push {date}", 15, "#bbb"))
+    parts.append(txt(556, 199, f"STARS {stars}" if stars else ("OPEN REPOSITORY ↗" if stars == 0 else "VIEW REPOSITORIES"), 15, "#B3B3B3", anchor="end"))
     return "".join(parts) + "</g></svg>\n"
 
 
@@ -329,15 +426,21 @@ def write_visuals(root: Path, data: dict) -> None:
     metrics, days, projects = normalise(data)
     readme = root / "README.md"
     updated = replace_project_block(readme.read_text(), projects)
+    training = root / "training.json"
     visuals = {
+        root / "assets/generated/recent.svg": recent_activity(days, data["repos"]),
         root / "assets/generated/stats.svg": stats_svg(metrics),
         root / "assets/generated/contributions.svg": calendar_svg(days),
         root / "assets/generated/snake.svg": calendar_svg(days, snake=True),
     }
+    if training.exists():
+        visuals[root / "assets/generated/training.svg"] = training_svg(json.loads(training.read_text()))
     for i, r in enumerate(projects, 1):
         lang = (r.get("primaryLanguage") or {}).get("name") or "Language not detected"
         visuals[root / f"assets/projects/card-{i}.svg"] = project_svg(
-            r["name"], r.get("description"), lang, r["stargazerCount"])
+            r["name"], r.get("description"), lang, r["stargazerCount"],
+            pushed=r.get("pushedAt"),
+            topics=[t["topic"]["name"] for t in r.get("repositoryTopics", {}).get("nodes", [])])
     # Validate all SVGs and construct the README before writing anything.
     import xml.etree.ElementTree as ET
     for text in visuals.values():
@@ -357,7 +460,9 @@ def main() -> int:
         print("No token found. Run this via GitHub Actions.", file=sys.stderr)
         return 1
     try:
-        write_visuals(ROOT, fetch(token))
+        data = fetch(token)
+        sync_training(ROOT)
+        write_visuals(ROOT, data)
         print("Rendered current GitHub data. No token was stored.")
         return 0
     except (RuntimeError, ValueError, KeyError, OSError) as error:

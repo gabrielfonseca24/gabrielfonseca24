@@ -1,6 +1,9 @@
 import datetime as dt
 import importlib.util
 import tempfile
+import io
+import json
+from unittest.mock import patch
 import unittest
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -87,6 +90,35 @@ class ProfileTest(unittest.TestCase):
         pair = M.replace_project_block(single, projects)
         self.assertEqual(pair.count('width="48%"'), 2)
         self.assertEqual(single, M.replace_project_block(pair, projects[:1]))
+
+    def test_recent_activity(self):
+        days = [(0, 0, 100, "2026-01-01"), (4, 5, 3, "2026-01-30"), (4, 6, 4, "2026-01-31")]
+        repo = fixture()["repos"][1]
+        repo["languages"] = {"edges": [{"node": {"name": "Python"}, "size": 85},
+                                        {"node": {"name": "Shell"}, "size": 15}]}
+        svg = M.recent_activity(days, [repo, dict(repo, isFork=True)])
+        ET.fromstring(svg)
+        self.assertIn(">7 contributions<", svg)
+        self.assertIn("Streak: 2 days", svg)
+        self.assertIn("85.0%", svg)
+        self.assertIn("Streak: 0 days", M.recent_activity([], []))
+
+    def test_training_sync(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            path = root / "training.json"
+            path.write_text((M.ROOT / "training.json").read_text())
+            profile = {"username": json.loads(path.read_text())["TryHackMe"]["handle"],
+                       "completedRoomsNumber": 12}
+            with patch.object(M.urllib.request, "urlopen",
+                              return_value=io.StringIO(json.dumps({"data": profile}))):
+                M.sync_training(root)
+            saved = path.read_text()
+            self.assertEqual(json.loads(saved)["TryHackMe"]["completed"], 12)
+            ET.fromstring(M.training_svg(json.loads(saved)))
+            with patch.object(M.urllib.request, "urlopen", side_effect=TimeoutError):
+                M.sync_training(root)
+            self.assertEqual(saved, path.read_text())
 
     def test_marker_validation(self):
         with self.assertRaises(ValueError):

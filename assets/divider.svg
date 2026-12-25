@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 34" width="1200" height="34">
+  <defs>
+    <linearGradient id="fade"><stop stop-color="#888" stop-opacity="0"/><stop offset=".5" stop-color="#999"/><stop offset="1" stop-color="#888" stop-opacity="0"/></linearGradient>
+    <path id="line" d="M5 17H450L510 8 560 23 600 17 640 11 690 26 750 17H1195"/>
+  </defs>
+  <style>@media(prefers-reduced-motion:reduce){.trail{display:none}}</style>
+  <g xmlns:xlink="http://www.w3.org/1999/xlink" fill="none" stroke="url(#fade)">
+    <use xlink:href="#line"/>
+    <use xlink:href="#line" class="trail" stroke="#ccc" stroke-width="2" stroke-dasharray="28 1250">
+      <animate attributeName="stroke-dashoffset" from="28" to="-1250" dur="12s" repeatCount="indefinite"/>
+    </use>
+  </g>
+  <path stroke="#aaa" stroke-width="5" stroke-linecap="round" d="M450 17h.1M510 8h.1M560 23h.1M640 11h.1M690 26h.1M750 17h.1"/>
+  <path fill="#aaa" d="M600 4l3 10 10 3-10 3-3 10-3-10-10-3 10-3Z"/>
+</svg>

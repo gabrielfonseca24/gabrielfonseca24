@@ -40,3 +40,9 @@ https://docs.github.com/en/account-and-profile/how-tos/profile-customization/man
 ## Optional updates
 
 The generator uses a short custom description for network-inventory-lab. Update it in scripts/update_profile.py alongside the featured project paragraph in README.md. Use completed certifications only. Keep lab notes limited to authorized training environments; do not include credentials, private targets, or sensitive information.
+
+## Profile data
+
+The daily job reads public GitHub activity. The streak ends on the last calendar date returned. Language shares use GitHub's top 20 languages by byte count per original public repository, excluding the profile. A recent push means a push in the past 30 days.
+
+The workflow attempts to refresh TryHackMe completed rooms and preserves the last valid count on failure. For the other platforms, set `completed` in `training.json` to a confirmed non-negative integer. Use `null` to show the handle or study plan. Update the roadmap in `assets/roadmap.svg` and its README alt text as milestones change.

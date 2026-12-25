@@ -1,0 +1,24 @@
+{
+  "TryHackMe": {
+    "unit": "rooms",
+    "completed": null,
+    "focus": "Guided labs",
+    "handle": "gabriel.fonsecagbpf"
+  },
+  "Hack The Box": {
+    "unit": "modules",
+    "completed": null,
+    "focus": "Security modules",
+    "handle": "Kzzenit"
+  },
+  "PortSwigger": {
+    "unit": "labs",
+    "completed": null,
+    "focus": "Web security"
+  },
+  "OverTheWire": {
+    "unit": "levels",
+    "completed": null,
+    "focus": "Linux basics"
+  }
+}
