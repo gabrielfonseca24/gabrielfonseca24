@@ -2,11 +2,9 @@
   <title id="title">Gabriel Fonseca • Cybersecurity student in Brazil</title>
   <desc id="desc">A terminal prompt next to a wireframe globe with two orbiting lights.</desc>
   <defs>
-    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
-      <circle cx="12" cy="12" r="1" fill="#444"/>
-    </pattern>
+
     <radialGradient id="sky" cx="80%" cy="50%" r="55%">
-      <stop stop-color="#292929"/><stop offset="1" stop-color="#090909"/>
+      <stop stop-color="#1B1B1B"/><stop offset="1" stop-color="#0D0D0D"/>
     </radialGradient>
     <radialGradient id="sphere" cx="28%" cy="20%" r="80%">
       <stop stop-color="#424242"/><stop offset="1" stop-color="#080808"/>
@@ -15,16 +13,31 @@
       <circle r="14" opacity=".09"/><circle r="8" opacity=".25"/><circle r="4"/>
     </g>
   </defs>
+  <defs><pattern id="stars" patternUnits="userSpaceOnUse" width="311" height="137"><path stroke="#888" stroke-linecap="round" stroke-width="1.6" d="M14 38h.1M54 112h.1M88 24h.1M137 70h.1M221 118h.1M270 44h.1M297 100h.1"/><path stroke="#555" stroke-linecap="round" d="M37 81h.1M65 52h.1M108 126h.1M175 31h.1M211 85h.1M245 8h.1M283 72h.1"/><circle cx="190" cy="103" r="1.3" fill="#ccc"/></pattern></defs>
   <style>
     @keyframes rotate { to { transform: rotate(360deg) } }
+    @keyframes shimmer { to { opacity: .35 } }
+    @keyframes trail { to { stroke-dashoffset: -530 } }
     @keyframes blink { 50% { opacity: .18 } }
     @media (prefers-reduced-motion: no-preference) {
       .orbit { animation: rotate 22s linear infinite }
+      .spark { animation: shimmer 4s ease-in-out alternate infinite }
+      .trail { animation: trail 14s linear infinite }
       .cursor { animation: blink 1.6s ease-in-out infinite }
     }
   </style>
   <rect x="1" y="1" width="1198" height="338" rx="16" fill="url(#sky)" stroke="#505050" stroke-width="2"/>
-  <rect x="672" y="10" width="504" height="320" fill="url(#grid)"/>
+  <rect x="5" y="5" width="1190" height="330" rx="14" fill="url(#stars)" opacity=".8"/>
+  <rect x="5" y="5" width="1190" height="330" rx="14" fill="url(#stars)" opacity=".48" transform="rotate(180 600 170)"/>
+  <g fill="none" stroke="#444">
+    <path id="links" d="M423 66L521 32 598 81 709 41 767 97 703 188 654 269 538 304 486 258"/>
+    <path d="M521 32L709 41 703 188M654 269L486 258M1097 294L1160 235 1143 148 1172 68 1103 37"/>
+    <use xlink:href="#links" class="trail" stroke="#ccc" stroke-dasharray="40 490"/>
+  </g>
+  <path class="spark" stroke="#ddd" stroke-width="4" stroke-linecap="round" d="M423 66h.1M521 32h.1M598 81h.1M709 41h.1M767 97h.1M703 188h.1M654 269h.1M538 304h.1M486 258h.1M1097 294h.1M1160 235h.1M1143 148h.1M1172 68h.1M1103 37h.1"/>
+  <path fill="#eee" id="flare" d="M0-9L1.4-1.4 7 0 1.4 1.4 0 9-1.4 1.4-7 0-1.4-1.4Z" transform="translate(709 41)"/>
+  <use xlink:href="#flare" x="-171" y="263"/>
+  <use xlink:href="#flare" x="451" y="194"/>
   <g transform="translate(942 170)" fill="none">
     <circle r="147" stroke="#888" stroke-dasharray="1 7"/>
     <path d="M-210 0H210M0-159V159" stroke="#444"/>

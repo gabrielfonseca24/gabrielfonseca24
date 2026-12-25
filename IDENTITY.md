@@ -1,4 +1,4 @@
-# Monochrome Hacker Terminal — Identity guide
+# Space Noir — Identity guide
 
 ## Visual system
 
@@ -11,6 +11,8 @@
 | Off-white | `#F5F5F5` | Primary text |
 
 Use JetBrains Mono or Fira Code when designing future graphics. The included SVGs use common monospace font fallbacks for portability.
+
+Use #0D0D0D for the starfield and a subtle #1B1B1B glow behind the globe. Keep constellation animation in the banner and static stars on data cards.
 
 Visual language: grayscale, generous spacing, monospace labels, simple terminal prompts, and restrained line work. Avoid colorful badges, excessive animations, unverified claims, and decorative clutter.
 

@@ -70,6 +70,19 @@ def compact(value: object, length: int) -> str:
     return text if len(text) <= length else text[:length-1].rstrip() + "…"
 
 
+def starfield() -> str:
+    """Sparse, fixed stars keep the daily SVG output deterministic."""
+    return (
+        '<defs><pattern id="stars" patternUnits="userSpaceOnUse" width="311" height="137">'
+        '<path stroke="#888" stroke-linecap="round" stroke-width="1.6" '
+        'd="M14 38h.1M54 112h.1M88 24h.1M137 70h.1M221 118h.1M270 44h.1M297 100h.1"/>'
+        '<path stroke="#555" stroke-linecap="round" '
+        'd="M37 81h.1M65 52h.1M108 126h.1M175 31h.1M211 85h.1M245 8h.1M283 72h.1"/>'
+        '<circle cx="190" cy="103" r="1.3" fill="#ccc"/>'
+        '</pattern></defs>'
+    )
+
+
 def svg_open(w: int, h: int, title: str) -> str:
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" '
@@ -77,6 +90,8 @@ def svg_open(w: int, h: int, title: str) -> str:
         f'<title>{esc(title)}</title>'
         f'<rect x="1" y="1" width="{w-2}" height="{h-2}" rx="12" '
         'fill="#0D0D0D" stroke="#555555" stroke-width="2"/>'
+        f'{starfield()}'
+        f'<rect x="3" y="3" width="{w-6}" height="{h-6}" rx="10" fill="url(#stars)" opacity=".45"/>'
         f'<g font-family="{FONT}">'
     )
 
